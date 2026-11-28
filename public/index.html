@@ -12,9 +12,12 @@
     [hidden] { display:none !important; }
     header { background:#fff; border-bottom:1px solid var(--line); }
     .bar, main { width:min(70rem, calc(100% - 2rem)); margin:auto; }
-    .bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.5rem 1rem; padding:1rem 0; }
-    .bar-start { display:none; gap:.75rem; align-items:center; }
-    .brand { font-weight:750; }
+    .bar { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.75rem; padding:.85rem 0; min-height:4.5rem; }
+    .bar-start { display:flex; grid-area:1 / 2; justify-content:center; align-items:center; }
+    .brand { display:inline-flex; align-items:center; gap:.55rem; width:max-content; max-width:100%; padding:.52rem .85rem; border-radius:.65rem; background:#dbe7db; color:var(--green); font-size:1.125rem; font-weight:750; white-space:nowrap; }
+    .brand svg { width:1.2rem; height:1.2rem; flex:none; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+    .stage-icon { display:none; }
+    .header-reset { grid-area:1 / 3; justify-self:end; }
     .shell { --rail:5rem; min-height:100vh; padding-left:var(--rail); }
     .shell[data-expanded] { --rail:15rem; }
     .sidebar { position:fixed; z-index:2; inset:0 auto 0 0; width:var(--rail); overflow:auto; background:#eef2ea; border-right:1px solid var(--line); padding:1rem .65rem; }
@@ -33,7 +36,7 @@
     .rail-brand { margin-bottom:.45rem; }
     .rail-button:disabled { opacity:.52; cursor:default; }
     .menu-toggle { display:none; padding:.5rem; line-height:0; }
-    .view-name { font-weight:650; }
+    .view-name { grid-area:1 / 1; font-weight:650; }
     details summary { cursor:pointer; font-weight:650; }
     main { padding:clamp(2rem, 7vw, 5rem) 0 4rem; }
     h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.08; margin:0; overflow-wrap:anywhere; }
@@ -103,9 +106,26 @@
     .sample-photo { position:relative; overflow:hidden; width:100%; aspect-ratio:4/3; background:var(--sage); border-radius:.55rem; }
     .sample-photo::before { content:''; position:absolute; inset:50% 0 auto; transform:translateY(-50%); aspect-ratio:2/3; background:url('./explore-examples.png') var(--x,0%) var(--y,0%)/300% 200%; }
     .examples .sample-photo { flex:none; width:4.25rem; }
-    .sustainability-photo { aspect-ratio:2.4; }
-    .how li { margin-bottom:.8rem; }
-    .how strong { display:block; }
+    #inspiration { width:min(52rem, calc(100% - 2rem)); padding:clamp(1rem, 3vw, 1.75rem); }
+    #inspiration .chair-comparison { max-width:35rem; margin-inline:auto; gap:clamp(.65rem, 2vw, 1.25rem); }
+    #inspiration .sample-photo { aspect-ratio:2/3; }
+    #inspiration .sample-photo::before { inset:0; transform:none; background:var(--sheet, url('./explore-examples.png')) var(--x,0%) var(--y,0%)/var(--sheet-size,300% 200%); }
+    #inspiration .sample-photo[data-separate-sheet]::before { inset-inline:12.5%; }
+    #inspiration .examples { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .example-choice { display:flex; align-items:center; text-align:left; gap:.65rem; width:100%; padding:.45rem; background:#fff; color:var(--ink); border-color:var(--line); }
+    .example-choice[aria-pressed=true] { background:var(--sage); border-color:var(--green); }
+    #inspiration .example-choice .sample-photo { width:2.15rem; }
+    @media (max-width:28rem) { #inspiration .examples { grid-template-columns:1fr; } }
+    .sustainability-photo { display:block; width:100%; height:auto; max-height:56dvh; object-fit:contain; border-radius:.55rem; background:var(--sage); }
+    #how { width:min(42rem, calc(100% - 2rem)); padding:clamp(1rem, 4vw, 1.75rem); background:#fcfdf9; }
+    .how { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin:1.25rem 0 0; padding:0; list-style:none; }
+    .how li { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:.75rem; min-width:0; margin:0; padding:clamp(.85rem, 2vw, 1.15rem); border:1px solid var(--line); border-radius:.85rem; background:#eef2ea; }
+    .how li:nth-child(2), .how li:nth-child(3) { background:var(--paper); }
+    .how-icon { display:grid; place-items:center; width:2.35rem; height:2.35rem; border-radius:.65rem; background:#dbe7db; color:var(--green); }
+    .how-icon svg { width:1.15rem; height:1.15rem; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+    .how strong { display:block; line-height:1.3; }
+    .how p { margin:.3rem 0 0; color:var(--muted); }
+    @media (max-width:35rem) { .how { grid-template-columns:1fr; } }
     .actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.25rem; }
     .error { background:#fff0e9; color:#842d19; border-radius:.6rem; padding:.75rem 1rem; }
     .section { margin-top:1.5rem; }
@@ -125,9 +145,10 @@
       .shell[data-mobile-open] .rail-button { justify-content:flex-start; }
       .shell[data-mobile-open] .rail-button span { display:inline; }
       .menu-toggle { display:inline-flex; }
-      .bar-start { display:grid; grid-template-columns:2.5rem 1fr 2.5rem; width:100%; text-align:center; }
-      .brand { align-self:center; }
-      .stage-icon { width:1.15rem; height:1.15rem; margin:auto; fill:none; stroke:var(--green); stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+      .bar { grid-template-columns:1fr; min-height:4.25rem; }
+      .bar-start { display:grid; grid-area:1 / 1; grid-template-columns:2.5rem 1fr 2.5rem; width:100%; }
+      .brand { justify-self:center; font-size:1rem; }
+      .stage-icon { display:block; width:1.15rem; height:1.15rem; margin:auto; fill:none; stroke:var(--green); stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
       .view-name { display:none; }
       .header-reset { display:none; }
       #preference-picker { margin:auto 0 0; width:100%; max-width:none; border-radius:1rem 1rem 0 0; }
@@ -144,6 +165,7 @@
     <symbol id="icon-ideas" viewBox="0 0 24 24"><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/></symbol>
     <symbol id="icon-preview" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1"/><path d="m3 17 5-4 4 3 4-5 5 6"/></symbol>
     <symbol id="icon-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.1M4 12h.1M4 18h.1"/></symbol>
+    <symbol id="icon-preferences" viewBox="0 0 24 24"><path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
   </svg>
   <div class="shell" id="shell">
   <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
@@ -167,7 +189,7 @@
   <header id="page-header"><div class="bar">
     <div class="bar-start">
       <button class="menu-toggle secondary" id="mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true"><use href="#icon-panel"/></svg></button>
-      <span class="brand">SecondLife AI</span>
+      <span class="brand"><svg aria-hidden="true"><use href="#icon-leaf"/></svg>SecondLife AI</span>
       <svg class="stage-icon" aria-hidden="true"><use id="stage-icon" href="#icon-home"/></svg>
     </div>
     <span class="view-name" id="view-name">Homepage</span>
@@ -249,30 +271,31 @@
   <dialog id="inspiration" aria-labelledby="inspiration-title">
     <div class="dialog-head"><h3 id="inspiration-title">Inspiration</h3><form method="dialog"><button class="secondary" aria-label="Close Inspiration">×</button></form></div>
     <p>A few things everyday objects can become.</p>
-    <h4>Chair restoration</h4>
+    <h4 id="inspiration-example-title" aria-live="polite">Chair restoration</h4>
     <div class="chair-comparison">
-      <figure><div class="sample-photo" role="img" aria-label="Worn wooden chair"></div><figcaption>Before</figcaption></figure>
-      <figure><div class="sample-photo" style="--x:50%" role="img" aria-label="The chair refreshed with sage paint"></div><figcaption>Illustrative after</figcaption></figure>
+      <figure><div class="sample-photo" id="inspiration-before" role="img" aria-label="Worn wooden chair"></div><figcaption>Before</figcaption></figure>
+      <figure><div class="sample-photo" id="inspiration-after" style="--x:50%" role="img" aria-label="The chair refreshed with sage paint"></div><figcaption>Illustrative after</figcaption></figure>
     </div>
     <ul class="examples">
-      <li><div class="sample-photo" style="--x:100%" aria-hidden="true"></div><strong>Crate planter</strong></li>
-      <li><div class="sample-photo" style="--y:100%" aria-hidden="true"></div><strong>Glass jar vase</strong></li>
-      <li><div class="sample-photo" style="--x:50%;--y:100%" aria-hidden="true"></div><strong>Linen organizer</strong></li>
+      <li><button type="button" class="example-choice" data-example="chair" aria-pressed="true"><span class="sample-photo" style="--x:50%" aria-hidden="true"></span><strong>Chair restoration</strong></button></li>
+      <li><button type="button" class="example-choice" data-example="crate" aria-pressed="false"><span class="sample-photo" style="--x:100%" aria-hidden="true"></span><strong>Crate planter</strong></button></li>
+      <li><button type="button" class="example-choice" data-example="jar" aria-pressed="false"><span class="sample-photo" style="--y:100%" aria-hidden="true"></span><strong>Glass jar vase</strong></button></li>
+      <li><button type="button" class="example-choice" data-example="linen" aria-pressed="false"><span class="sample-photo" style="--x:50%;--y:100%" aria-hidden="true"></span><strong>Linen organizer</strong></button></li>
     </ul>
   </dialog>
   <dialog id="how" aria-labelledby="how-title">
     <div class="dialog-head"><h3 id="how-title">How it works</h3><form method="dialog"><button class="secondary" aria-label="Close How it works">×</button></form></div>
-    <ol class="how">
-      <li><strong>Upload a photo</strong>Choose a clear photo of one object.</li>
-      <li><strong>Add preferences</strong>Set the condition, style, and budget that work for you.</li>
-      <li><strong>Compare three ideas</strong>Pick a redesign you would like to try.</li>
-      <li><strong>Use the DIY guide</strong>Check the object and follow the steps.</li>
+    <ol class="how" role="list">
+      <li><span class="how-icon" aria-hidden="true"><svg><use href="#icon-upload"/></svg></span><div><strong>Upload a photo</strong><p>Choose a clear photo of one object.</p></div></li>
+      <li><span class="how-icon" aria-hidden="true"><svg><use href="#icon-preferences"/></svg></span><div><strong>Add preferences</strong><p>Set the condition, style, and budget.</p></div></li>
+      <li><span class="how-icon" aria-hidden="true"><svg><use href="#icon-ideas"/></svg></span><div><strong>Compare three ideas</strong><p>Pick a redesign you’d like to try.</p></div></li>
+      <li><span class="how-icon" aria-hidden="true"><svg><use href="#icon-list"/></svg></span><div><strong>Use the DIY guide</strong><p>Check the object and follow the steps.</p></div></li>
     </ol>
   </dialog>
   <dialog id="sustainability" aria-labelledby="sustainability-title">
     <div class="dialog-head"><h3 id="sustainability-title">Sustainability</h3><form method="dialog"><button class="secondary" aria-label="Close Sustainability">×</button></form></div>
-    <div class="sample-photo sustainability-photo section" style="--x:100%;--y:100%" role="img" aria-label="A wooden crate and linen cloth ready to be reused"></div>
-    <p>Reuse what you already have, try affordable ideas, and give useful objects more time in your home.</p>
+    <img class="sustainability-photo section" src="./sustainability-reuse.png" alt="A used food tin holds a basil plant and a glass jar holds a cutting on a reclaimed wooden tray.">
+    <p>A used tin can become a planter, and an empty jar can hold a cutting. Reusing what you already have keeps useful materials in your home longer.</p>
   </dialog>
   <dialog id="preference-picker" aria-labelledby="picker-title">
     <div class="dialog-head"><h3 id="picker-title"></h3><form method="dialog"><button class="secondary" aria-label="Close preference picker">×</button></form></div>
@@ -748,6 +771,51 @@
           return;
         }
         show(view);
+      });
+    }
+    const inspirationExamples = {
+      chair: {
+        before: { alt: 'Worn wooden chair' },
+        after: { alt: 'Chair refreshed with sage paint', x: '50%' },
+      },
+      crate: {
+        before: { alt: 'Empty wooden crate', x: '100%', y: '100%' },
+        after: { alt: 'Wooden crate filled with herbs', x: '100%' },
+      },
+      jar: {
+        before: { alt: 'Empty glass jar', separateSheet: true },
+        after: { alt: 'Glass jar repurposed as a flower vase', y: '100%' },
+      },
+      linen: {
+        before: { alt: 'Spare folded linen', x: '100%', separateSheet: true },
+        after: { alt: 'Linen sewn into a fabric organizer', x: '50%', y: '100%' },
+      },
+    };
+    const exampleChoices = [...document.querySelectorAll('[data-example]')];
+    function updateExamplePhoto(id, photo) {
+      const element = byId(id);
+      element.setAttribute('aria-label', photo.alt);
+      element.style.setProperty('--x', photo.x ?? '0%');
+      element.style.setProperty('--y', photo.y ?? '0%');
+      element.toggleAttribute('data-separate-sheet', Boolean(photo.separateSheet));
+      if (photo.separateSheet) {
+        element.style.setProperty('--sheet', "url('./inspiration-before.png')");
+        element.style.setProperty('--sheet-size', '200% 100%');
+      } else {
+        element.style.removeProperty('--sheet');
+        element.style.removeProperty('--sheet-size');
+      }
+    }
+    for (const choice of exampleChoices) {
+      choice.addEventListener('click', () => {
+        const example = inspirationExamples[choice.dataset.example];
+        byId('inspiration-example-title').textContent = choice.textContent.trim();
+        updateExamplePhoto('inspiration-before', example.before);
+        updateExamplePhoto('inspiration-after', example.after);
+        for (const button of exampleChoices) button.setAttribute('aria-pressed', String(button === choice));
+        const title = byId('inspiration-example-title');
+        const dialog = byId('inspiration');
+        if (title.getBoundingClientRect().top < dialog.getBoundingClientRect().top) title.scrollIntoView({ block: 'nearest' });
       });
     }
     for (const button of document.querySelectorAll('[data-panel]')) {
